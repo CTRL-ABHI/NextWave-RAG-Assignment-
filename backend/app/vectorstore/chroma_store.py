@@ -1,3 +1,4 @@
+import gc
 import json
 import logging
 from dataclasses import dataclass
@@ -171,6 +172,8 @@ class ChromaVectorStore:
             }
             docs_processed += 1
             chunks_added += len(chunks)
+            del raw_doc, cleaned, chunks
+            gc.collect()
 
         total_chunks = self.count()
         new_manifest = {

@@ -1,0 +1,11 @@
+# Lightweight production dependencies for 512 MiB cloud containers (uses Chroma ONNX all-MiniLM-L6-v2 without PyTorch).
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+python-dotenv>=1.0.1
+pymupdf>=1.25.0
+chromadb>=0.6.0
+google-genai>=3.8.0
+rank-bm25>=0.2.2
+numpy>=2.0.0

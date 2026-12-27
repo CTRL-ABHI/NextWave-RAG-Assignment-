@@ -27,6 +27,7 @@ class Settings(BaseSettings):
 
     # Embeddings & vector database
     embedding_model: str = Field(default="all-MiniLM-L6-v2", alias="EMBEDDING_MODEL")
+    embedding_backend: str = Field(default="auto", alias="EMBEDDING_BACKEND")
     vector_db_path: str = Field(default="./vector_store", alias="VECTOR_DB_PATH")
     collection_name: str = Field(default="finbase_knowledge_base", alias="COLLECTION_NAME")
     data_dir: str = Field(default="../data", alias="DATA_DIR")

@@ -28,7 +28,10 @@ def build_services(settings: Settings | None = None, auto_index: bool | None = N
     cfg = settings or get_settings()
     should_index = cfg.auto_index_on_startup if auto_index is None else auto_index
 
-    embedder = EmbeddingService(model_name=cfg.embedding_model)
+    embedder = EmbeddingService(
+        model_name=cfg.embedding_model,
+        backend=cfg.embedding_backend,
+    )
     vector_store = ChromaVectorStore(settings=cfg, embedder=embedder)
 
     if should_index:
