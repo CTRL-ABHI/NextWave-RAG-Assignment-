@@ -1,0 +1,952 @@
+{
+  "embedding_model": "all-MiniLM-L6-v2",
+  "dataset_questions": 28,
+  "answerable_questions": 26,
+  "unanswerable_questions": 2,
+  "min_cosine_similarity": 0.32,
+  "ablation_summary": [
+    {
+      "config": "naive_no_dedup_700_dense_k4",
+      "chunk_size": 700,
+      "chunk_overlap": 100,
+      "deduplicate": false,
+      "top_k": 4,
+      "hybrid": false,
+      "total_chunks": 946,
+      "precision_at_k": 0.25,
+      "recall_at_k": 0.59,
+      "mrr": 0.692,
+      "doc_hit_rate": 0.981,
+      "avg_answerable_sim": 0.701,
+      "avg_unanswerable_sim": 0.67,
+      "threshold_abstention_rate": "0/2"
+    },
+    {
+      "config": "dedup_700_dense_k4",
+      "chunk_size": 700,
+      "chunk_overlap": 100,
+      "deduplicate": true,
+      "top_k": 4,
+      "hybrid": false,
+      "total_chunks": 148,
+      "precision_at_k": 0.327,
+      "recall_at_k": 0.782,
+      "mrr": 0.821,
+      "doc_hit_rate": 0.981,
+      "avg_answerable_sim": 0.699,
+      "avg_unanswerable_sim": 0.661,
+      "threshold_abstention_rate": "0/2"
+    },
+    {
+      "config": "dedup_900_120_dense_k5",
+      "chunk_size": 900,
+      "chunk_overlap": 120,
+      "deduplicate": true,
+      "top_k": 5,
+      "hybrid": false,
+      "total_chunks": 141,
+      "precision_at_k": 0.292,
+      "recall_at_k": 0.833,
+      "mrr": 0.821,
+      "doc_hit_rate": 0.981,
+      "avg_answerable_sim": 0.698,
+      "avg_unanswerable_sim": 0.661,
+      "threshold_abstention_rate": "0/2"
+    },
+    {
+      "config": "dedup_900_120_hybrid_k3",
+      "chunk_size": 900,
+      "chunk_overlap": 120,
+      "deduplicate": true,
+      "top_k": 3,
+      "hybrid": true,
+      "total_chunks": 141,
+      "precision_at_k": 0.526,
+      "recall_at_k": 0.856,
+      "mrr": 1.0,
+      "doc_hit_rate": 0.981,
+      "avg_answerable_sim": 0.698,
+      "avg_unanswerable_sim": 0.661,
+      "threshold_abstention_rate": "0/2"
+    },
+    {
+      "config": "dedup_900_120_hybrid_k5",
+      "chunk_size": 900,
+      "chunk_overlap": 120,
+      "deduplicate": true,
+      "top_k": 5,
+      "hybrid": true,
+      "total_chunks": 141,
+      "precision_at_k": 0.354,
+      "recall_at_k": 0.923,
+      "mrr": 1.0,
+      "doc_hit_rate": 1.0,
+      "avg_answerable_sim": 0.698,
+      "avg_unanswerable_sim": 0.661,
+      "threshold_abstention_rate": "0/2"
+    },
+    {
+      "config": "dedup_1200_150_hybrid_k5",
+      "chunk_size": 1200,
+      "chunk_overlap": 150,
+      "deduplicate": true,
+      "top_k": 5,
+      "hybrid": true,
+      "total_chunks": 141,
+      "precision_at_k": 0.354,
+      "recall_at_k": 0.923,
+      "mrr": 1.0,
+      "doc_hit_rate": 1.0,
+      "avg_answerable_sim": 0.697,
+      "avg_unanswerable_sim": 0.661,
+      "threshold_abstention_rate": "0/2"
+    }
+  ],
+  "primary_config": "dedup_900_120_hybrid_k5",
+  "primary_per_question": [
+    {
+      "id": "Q01",
+      "type": "direct_factual",
+      "category": "fixed_deposits_wealth",
+      "best_sim": 0.743,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_1.pdf (1)",
+        "sample_1.pdf (2)",
+        "sample_1.pdf (23)",
+        "sample_1.pdf (4)",
+        "sample_4.pdf (1)"
+      ]
+    },
+    {
+      "id": "Q02",
+      "type": "comparison",
+      "category": "fixed_deposits_wealth",
+      "best_sim": 0.748,
+      "precision_at_k": 0.6,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_1.pdf (1)",
+        "sample_1.pdf (1)",
+        "sample_1.pdf (1)",
+        "sample_1.pdf (2)",
+        "sample_5.pdf (4.1)"
+      ]
+    },
+    {
+      "id": "Q03",
+      "type": "conditional",
+      "category": "fixed_deposits_wealth",
+      "best_sim": 0.693,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_1.pdf (2)",
+        "sample_6.pdf (5)",
+        "sample_1.pdf (1)",
+        "sample_2.pdf (3)",
+        "sample_1.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q04",
+      "type": "multi_condition",
+      "category": "fixed_deposits_wealth",
+      "best_sim": 0.704,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_1.pdf (3)",
+        "sample_1.pdf (2)",
+        "sample_1.pdf (1)",
+        "sample_1.pdf (23)",
+        "sample_1.pdf (1)"
+      ]
+    },
+    {
+      "id": "Q05",
+      "type": "direct_factual",
+      "category": "fixed_deposits_wealth",
+      "best_sim": 0.671,
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_1.pdf (4)",
+        "sample_1.pdf (5)",
+        "sample_1.pdf (1)",
+        "sample_4.pdf (1)",
+        "sample_1.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q06",
+      "type": "explicit_exclusion",
+      "category": "fixed_deposits_wealth",
+      "best_sim": 0.653,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_1.pdf (22)",
+        "sample_5.pdf (3)",
+        "sample_5.pdf (1)",
+        "sample_1.pdf (23)",
+        "sample_1.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q07",
+      "type": "numerical",
+      "category": "payments_upi",
+      "best_sim": 0.696,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_2.pdf (1)",
+        "sample_4.pdf (3)",
+        "sample_2.pdf (23)",
+        "sample_2.pdf (23)",
+        "sample_4.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q08",
+      "type": "paraphrased",
+      "category": "payments_upi",
+      "best_sim": 0.652,
+      "precision_at_k": 0.6,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_2.pdf (2)",
+        "sample_2.pdf (21)",
+        "sample_2.pdf (23)",
+        "sample_2.pdf (21)",
+        "sample_2.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q09",
+      "type": "comparison",
+      "category": "payments_upi",
+      "best_sim": 0.667,
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_2.pdf (21)",
+        "sample_2.pdf (21)",
+        "sample_2.pdf (2)",
+        "sample_2.pdf (23)",
+        "sample_2.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "direct_factual",
+      "category": "payments_upi",
+      "best_sim": 0.598,
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_2.pdf (23)",
+        "sample_2.pdf (13)",
+        "sample_2.pdf (5)",
+        "sample_2.pdf (13)",
+        "sample_2.pdf (4)"
+      ]
+    },
+    {
+      "id": "Q11",
+      "type": "numerical",
+      "category": "payments_upi",
+      "best_sim": 0.766,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_2.pdf (3)",
+        "sample_2.pdf (21)",
+        "sample_6.pdf (5)",
+        "sample_2.pdf (23)",
+        "sample_2.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q12",
+      "type": "conditional",
+      "category": "credit_cards",
+      "best_sim": 0.784,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_3.pdf (1.1)",
+        "sample_3.pdf (1)",
+        "sample_3.pdf (21)",
+        "sample_3.pdf (21)",
+        "sample_3.pdf (1.3)"
+      ]
+    },
+    {
+      "id": "Q13",
+      "type": "comparison",
+      "category": "credit_cards",
+      "best_sim": 0.71,
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_3.pdf (1.1)",
+        "sample_3.pdf (1.2)",
+        "sample_3.pdf (21)",
+        "sample_3.pdf (1.3)",
+        "sample_3.pdf (21)"
+      ]
+    },
+    {
+      "id": "Q14",
+      "type": "multi_condition",
+      "category": "credit_cards",
+      "best_sim": 0.657,
+      "precision_at_k": 0.6,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_3.pdf (3.3)",
+        "sample_3.pdf (3.1)",
+        "sample_3.pdf (3.2)",
+        "sample_5.pdf (4.1)",
+        "sample_3.pdf (21)"
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "numerical",
+      "category": "credit_cards",
+      "best_sim": 0.659,
+      "precision_at_k": 0.4,
+      "recall_at_k": 0.5,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_3.pdf (21)",
+        "sample_3.pdf (21)",
+        "sample_3.pdf (1.2)",
+        "sample_3.pdf (23)",
+        "sample_3.pdf (3.2)"
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "direct_factual",
+      "category": "savings_banking",
+      "best_sim": 0.732,
+      "precision_at_k": 0.2,
+      "recall_at_k": 0.5,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_4.pdf (1)",
+        "sample_4.pdf (23)",
+        "sample_4.pdf (23)",
+        "sample_4.pdf (2)",
+        "sample_3.pdf (1.1)"
+      ]
+    },
+    {
+      "id": "Q17",
+      "type": "numerical",
+      "category": "savings_banking",
+      "best_sim": 0.694,
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_4.pdf (2)",
+        "sample_4.pdf (2)",
+        "sample_1.pdf (1)",
+        "sample_4.pdf (1)",
+        "sample_4.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q18",
+      "type": "multi_condition",
+      "category": "savings_banking",
+      "best_sim": 0.726,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_4.pdf (3)",
+        "sample_4.pdf (21)",
+        "sample_4.pdf (21)",
+        "sample_3.pdf (3.3)",
+        "sample_4.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q19",
+      "type": "conditional",
+      "category": "personal_loans",
+      "best_sim": 0.781,
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_5.pdf (6.2)",
+        "sample_5.pdf (21)",
+        "sample_5.pdf (2.3)",
+        "sample_5.pdf (23)",
+        "sample_5.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q20",
+      "type": "multi_condition",
+      "category": "personal_loans",
+      "best_sim": 0.69,
+      "precision_at_k": 0.6,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_5.pdf (2.1)",
+        "sample_5.pdf (2.2)",
+        "sample_5.pdf (2.3)",
+        "sample_5.pdf (3)",
+        "sample_5.pdf (3)"
+      ]
+    },
+    {
+      "id": "Q21",
+      "type": "numerical",
+      "category": "personal_loans",
+      "best_sim": 0.759,
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_5.pdf (4.1)",
+        "sample_5.pdf (2.3)",
+        "sample_5.pdf (3)",
+        "sample_5.pdf (4.2)",
+        "sample_5.pdf (21)"
+      ]
+    },
+    {
+      "id": "Q22",
+      "type": "conditional",
+      "category": "personal_loans",
+      "best_sim": 0.694,
+      "precision_at_k": 0.2,
+      "recall_at_k": 0.5,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_5.pdf (6.1)",
+        "sample_5.pdf (21)",
+        "sample_5.pdf (2.3)",
+        "sample_5.pdf (23)",
+        "sample_5.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q23",
+      "type": "direct_factual",
+      "category": "kyc_security",
+      "best_sim": 0.705,
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_6.pdf (2)",
+        "sample_6.pdf (1)",
+        "sample_6.pdf (4)",
+        "sample_6.pdf (23)",
+        "sample_6.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q24",
+      "type": "multi_condition",
+      "category": "kyc_security",
+      "best_sim": 0.664,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_6.pdf (3)",
+        "sample_6.pdf (1)",
+        "sample_6.pdf (2)",
+        "sample_6.pdf (4)",
+        "sample_6.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q25",
+      "type": "conditional",
+      "category": "kyc_security",
+      "best_sim": 0.625,
+      "precision_at_k": 0.2,
+      "recall_at_k": 0.5,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_6.pdf (5)",
+        "sample_2.pdf (3)",
+        "sample_6.pdf (23)",
+        "sample_2.pdf (21)",
+        "sample_5.pdf (22)"
+      ]
+    },
+    {
+      "id": "Q26",
+      "type": "cross_document",
+      "category": "cross_document",
+      "best_sim": 0.68,
+      "precision_at_k": 0.2,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_hit": 1.0,
+      "retrieved_sources": [
+        "sample_2.pdf (1)",
+        "sample_4.pdf (3)",
+        "sample_2.pdf (23)",
+        "sample_6.pdf (23)",
+        "sample_4.pdf (23)"
+      ]
+    },
+    {
+      "id": "Q27",
+      "type": "unanswerable",
+      "category": "unanswerable",
+      "best_sim": 0.678,
+      "blocked_by_threshold": false,
+      "retrieved_sources": [
+        "sample_5.pdf (3)",
+        "sample_5.pdf (1)",
+        "sample_5.pdf (6.2)",
+        "sample_5.pdf (2.3)",
+        "sample_1.pdf (22)"
+      ]
+    },
+    {
+      "id": "Q28",
+      "type": "unanswerable",
+      "category": "unanswerable",
+      "best_sim": 0.643,
+      "blocked_by_threshold": false,
+      "retrieved_sources": [
+        "sample_1.pdf (2)",
+        "sample_1.pdf (1)",
+        "sample_5.pdf (4.1)",
+        "sample_4.pdf (2)",
+        "sample_1.pdf (5)"
+      ]
+    }
+  ],
+  "llm_evaluation": {
+    "status": "completed",
+    "model": "gemini-3.5-flash-lite",
+    "answer_keyword_recall": 0.963,
+    "numeric_value_recall": 0.99,
+    "citation_accuracy": 1.0,
+    "unsupported_question_abstention": "2/2",
+    "per_question": [
+      {
+        "id": "Q01",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 14247.2,
+        "answer_preview": "Based on FinBase's policy guidelines, here are the limits for a single Fixed Deposit booking:\n\n* **Minimum Deposit:** \u20b91,000\n* **Maximum Deposit:** \u20b950,00,000 (50 Lakhs) per single booking",
+        "cited_documents": [
+          "sample_1.pdf"
+        ]
+      },
+      {
+        "id": "Q02",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 0.75,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1349.4,
+        "answer_preview": "Based on FinBase's Fixed Deposit policy:\n\n* **Regular Customer Rate (1 year to less than 2 years):** 7.50% p.a.\n* **Senior Citizen Rate (60+ yrs) (1 year to less than 2 years):** 8.00% p.a.\n\nSenior citizens are entitled to an additional int",
+        "cited_documents": [
+          "sample_1.pdf"
+        ]
+      },
+      {
+        "id": "Q03",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1277.5,
+        "answer_preview": "If you break or liquidate your FinBase Fixed Deposit early, the following penalties apply:\n\n* **General Premature Penalty:** A penalty of 1.00% is deducted from the contracted interest rate applicable for the period the FD actually remained",
+        "cited_documents": [
+          "sample_1.pdf",
+          "sample_2.pdf",
+          "sample_6.pdf"
+        ]
+      },
+      {
+        "id": "Q04",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1146.1,
+        "answer_preview": "Based on FinBase's policy guidelines, here are the details regarding TDS on Fixed Deposit interest:\n\n* **TDS Threshold:** TDS is deducted at 10% if the total annual interest income across all deposits exceeds \u20b940,000 in a financial year (\u20b95",
+        "cited_documents": [
+          "sample_1.pdf"
+        ]
+      },
+      {
+        "id": "Q05",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 0.75,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1017.0,
+        "answer_preview": "Based on FinBase policies, the minimum investment amounts are:\n\n* **Mutual Fund SIP:** You can start a Systematic Investment Plan (SIP) with as low as \u20b9100 per month (with 0% distributor commission).\n* **24K Digital Gold:** You can buy digi",
+        "cited_documents": [
+          "sample_1.pdf",
+          "sample_4.pdf"
+        ]
+      },
+      {
+        "id": "Q06",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1015.2,
+        "answer_preview": "No, FinBase does not offer either of these services. \n\nUnder Section 22 (Explicit Product Exclusions & Unsupported Services Policy) and associated FAQ guidelines (Clauses WLTH-POL-006 and WLTH-POL-007):\n* **Cryptocurrency Trading:** FinBase",
+        "cited_documents": [
+          "sample_1.pdf",
+          "sample_5.pdf"
+        ]
+      },
+      {
+        "id": "Q07",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1580.7,
+        "answer_preview": "Based on FinBase's policy documents, here are the UPI limits and the restrictions that apply after a PIN reset:\n\n**Standard UPI Limits:**\n* **Daily Limit:** Up to \u20b91,00,000 per calendar day across peer-to-peer (P2P) transfers (or a daily cu",
+        "cited_documents": [
+          "sample_2.pdf",
+          "sample_4.pdf"
+        ]
+      },
+      {
+        "id": "Q08",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1718.6,
+        "answer_preview": "For a failed UPI transfer where money was deducted, here are the details regarding your refund and potential compensation:\n\n* **Refund Timeline:** Failed UPI debits are automatically credited back to your account within **T+2 business days*",
+        "cited_documents": [
+          "sample_2.pdf"
+        ]
+      },
+      {
+        "id": "Q09",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 0.75,
+        "numeric_recall": 0.75,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1026.9,
+        "answer_preview": "Based on FinBase's Master Auto-Reversal SLA and Compensation Matrix (Section 21), here is the comparison between a failed P2P UPI debit and a failed ATM cash withdrawal:\n\n*   **P2P UPI Failed Debit:**\n    *   **Regulatory SLA:** T + 1 Day\n ",
+        "cited_documents": [
+          "sample_2.pdf"
+        ]
+      },
+      {
+        "id": "Q10",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1582.2,
+        "answer_preview": "Based on the provided FinBase documentation, the UPI response code **U69** has the following details and recommended actions:\n\n* **Meaning (System Meaning / Cause):** \n  * It indicates a temporary network timeout between the switch and the ",
+        "cited_documents": [
+          "sample_2.pdf"
+        ]
+      },
+      {
+        "id": "Q11",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1377.6,
+        "answer_preview": "Based on FinBase's policy, here are the timelines for reporting an unauthorized merchant debit dispute and receiving provisional credit:\n\n* **Reporting Timeline:** You can dispute unauthorized, double, or incorrect merchant debits through t",
+        "cited_documents": [
+          "sample_2.pdf",
+          "sample_6.pdf"
+        ]
+      },
+      {
+        "id": "Q12",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 0.8,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1228.9,
+        "answer_preview": "Based on the FinBase product documentation, here are the details for the FinBase Neo Credit Card:\n\n* **Cashback Rate:** Flat 1.0% unlimited cashback on all eligible retail POS and online e-commerce transactions.\n* **Reward Exclusions:** Fue",
+        "cited_documents": [
+          "sample_3.pdf"
+        ]
+      },
+      {
+        "id": "Q13",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 2262.5,
+        "answer_preview": "Here is the comparison of the annual fee, waiver threshold, lounge access, and foreign currency markup across the FinBase Neo, Luxe, and Metal credit cards based on our policy documents:\n\n* **FinBase Neo Credit Card**\n  * **Annual Fee:** \u20b90",
+        "cited_documents": [
+          "sample_3.pdf"
+        ]
+      },
+      {
+        "id": "Q14",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1335.0,
+        "answer_preview": "Based on FinBase's official credit card policy documents, here are the details regarding your questions:\n\n* **Minimum Amount Due (MAD) Calculation:** \n  * Calculated as 5% of the total outstanding balance, or \u20b9250 (whichever is higher), plu",
+        "cited_documents": [
+          "sample_3.pdf",
+          "sample_5.pdf"
+        ]
+      },
+      {
+        "id": "Q15",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1110.4,
+        "answer_preview": "Based on the FinBase Master Schedule of Credit Card Fees and Penalties (Section 21) and the Cardholder FAQ Directory (Section 23), here are the details for both fees:\n\n* **Late Payment Fee (for an overdue balance > \u20b910,000):**\n  * **FinBase",
+        "cited_documents": [
+          "sample_3.pdf"
+        ]
+      },
+      {
+        "id": "Q16",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 933.5,
+        "answer_preview": "Yes, the FinBase Digital Savings Account is a 100% zero-balance account with no Minimum Average Balance (MAB) requirement, and customers face zero penalty fees or account maintenance charges for maintaining a low or zero balance. \n\nAddition",
+        "cited_documents": [
+          "sample_4.pdf"
+        ]
+      },
+      {
+        "id": "Q17",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1548.3,
+        "answer_preview": "Based on FinBase's policy documents, here are the interest rates and crediting schedule for your savings account balance of \u20b912,00,000:\n\n**Interest Rates (Tiered Calculation Basis):**\nFor a balance of \u20b912,00,000, the interest is calculated ",
+        "cited_documents": [
+          "sample_1.pdf",
+          "sample_4.pdf"
+        ]
+      },
+      {
+        "id": "Q18",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 53959.2,
+        "answer_preview": "Based on FinBase's official product documentation, here are the details regarding ATM cash withdrawals and electronic fund transfers:\n\n### **ATM Cash Withdrawal Limits & Charges**\n* **Free Allowance:**\n  * **FinBase Partner ATMs:** 5 free c",
+        "cited_documents": [
+          "sample_3.pdf",
+          "sample_4.pdf"
+        ]
+      },
+      {
+        "id": "Q19",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1723.9,
+        "answer_preview": "Here are the details regarding your personal loan foreclosure charges and rules:\n\n* **Closing at 18 months:** \n  * The applicable foreclosure charge is **3%** of the outstanding principal (plus 18% GST extra). \n  * *Note on policy wording:*",
+        "cited_documents": [
+          "sample_5.pdf"
+        ]
+      },
+      {
+        "id": "Q20",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1572.3,
+        "answer_preview": "Based on FinBase's personal loan policy, here are the eligibility requirements for salaried and self-employed applicants:\n\n### **Age Requirements (Applicable to all applicants)**\n* **Minimum Age:** 21 years completed at the date of loan app",
+        "cited_documents": [
+          "sample_5.pdf"
+        ]
+      },
+      {
+        "id": "Q21",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1697.9,
+        "answer_preview": "Based on FinBase's personal loan policies, here are the APR tiers and upfront processing fees:\n\n**Personal Loan APR Tiers (based on CIBIL score):**\n*   **Base APR Tier 1 (CIBIL 780+):** 10.49% to 11.99% per annum.\n*   **Base APR Tier 2 (CIB",
+        "cited_documents": [
+          "sample_5.pdf"
+        ]
+      },
+      {
+        "id": "Q22",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1852.0,
+        "answer_preview": "Based on FinBase's personal loan policies, here are the details regarding part-prepayment and EMI bounces:\n\n### Part-Prepayment Terms\n* **Free Limit:** You can part-prepay up to **25%** of the current outstanding principal balance once per ",
+        "cited_documents": [
+          "sample_5.pdf"
+        ]
+      },
+      {
+        "id": "Q23",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1569.6,
+        "answer_preview": "Hello! Here are the details regarding Officially Valid Documents (OVDs) and Minimum KYC account transaction limits based on FinBase guidelines:\n\n**Officially Valid Documents (OVD) Accepted for KYC:**\nFinBase accepts the following 5 Official",
+        "cited_documents": [
+          "sample_6.pdf"
+        ]
+      },
+      {
+        "id": "Q24",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1214.9,
+        "answer_preview": "Here are the Video KYC operating hours, prerequisites, and PAN card requirements based on FinBase's KYC policy:\n\n* **Operating Hours:** Video KYC agents are available Monday through Saturday from 9:00 AM to 8:00 PM IST (closed on national h",
+        "cited_documents": [
+          "sample_6.pdf"
+        ]
+      },
+      {
+        "id": "Q25",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1563.6,
+        "answer_preview": "Based on FinBase's Electronic Fraud & Zero Liability Policy, your liability depends on when you report the unauthorized transaction:\n\n* **Reporting within 3 days:** You have **Zero Liability (100% refund)** if third-party electronic fraud i",
+        "cited_documents": [
+          "sample_2.pdf",
+          "sample_6.pdf"
+        ]
+      },
+      {
+        "id": "Q26",
+        "answerable": true,
+        "abstained": false,
+        "keyword_recall": 1.0,
+        "numeric_recall": 1.0,
+        "citation_accuracy": 1.0,
+        "latency_ms": 1320.0,
+        "answer_preview": "Based on FinBase's official guidelines, here are the details regarding your questions:\n\n* **Standard Daily UPI Limit:**\n  * Up to \u20b91,00,000 per calendar day across peer-to-peer (P2P) transfers (or a maximum of 20 outbound transactions per r",
+        "cited_documents": [
+          "sample_2.pdf",
+          "sample_4.pdf",
+          "sample_6.pdf"
+        ]
+      },
+      {
+        "id": "Q27",
+        "answerable": false,
+        "abstained": true,
+        "latency_ms": 1625.8,
+        "answer_preview": "I could not find enough information in the provided FinBase knowledge base to answer this question accurately. Please contact FinBase customer support at support@finbase.com or call 1800-FIN-BASE (1800-346-2273) for assistance."
+      },
+      {
+        "id": "Q28",
+        "answerable": false,
+        "abstained": true,
+        "latency_ms": 1128.9,
+        "answer_preview": "I could not find enough information in the provided FinBase knowledge base to answer this question accurately. Please contact FinBase customer support at support@finbase.com or call 1800-FIN-BASE (1800-346-2273) for assistance."
+      }
+    ]
+  }
+}

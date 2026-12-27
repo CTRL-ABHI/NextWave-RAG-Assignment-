@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+venv/
+.venv/
+env/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Vector Store & Local Artifacts (can be rebuilt from data/*.pdf)
+backend/vector_store/
+vector_store/
+backend/data/
+*.sqlite3
+
+# Frontend
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+.vite/
+
+# Logs & OS
+logs/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Original hiring assessment handouts (kept local; sample PDFs live in data/)
+ARTH Task/
+ARTH – Python Full Stack Developer Assignment Ref Material.pdf
